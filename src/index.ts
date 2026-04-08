@@ -1,7 +1,14 @@
+#!/usr/bin/env node
+import { fileURLToPath } from "url";
+import { dirname } from "path";
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
+process.chdir(__dirname);
+import "dotenv/config";
 import { Hono } from "hono";
+import { createOAuthRouter } from "./oauth.js";
 import { cors } from "hono/cors";
 import { bodyLimit } from "hono/body-limit";
-import { createOAuthRouter } from "./oauth.js";
 import { authenticateBearer } from "./middleware.js";
 import { handleMcp } from "./mcp.js";
 
